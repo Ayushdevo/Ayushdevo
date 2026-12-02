@@ -39,7 +39,7 @@ Currently interested in **Agentic AI, ML reliability, model evaluation, and scal
 
 ### [SentinelML](https://github.com/Ayushdevo/SentinelML)
 
-**ML Monitoring & Automated Retraining Pipeline**
+**ML Monitoring & Retraining Recommendation Pipeline**
 
 A machine learning monitoring system designed to identify model degradation, detect data drift, and support retraining decisions.
 
