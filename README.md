@@ -37,7 +37,7 @@ Currently interested in **Agentic AI, ML reliability, model evaluation, and scal
 
 ## Selected Projects
 
-### [SentinelML](https://github.com/Ayushdevo)
+### [SentinelML](https://github.com/Ayushdevo/SentinelML)
 
 **ML Monitoring & Automated Retraining Pipeline**
 
@@ -59,7 +59,7 @@ A machine learning monitoring system designed to identify model degradation, det
 
 `Python` `Scikit-learn` `Pandas` `MLOps` `Model Monitoring`
 
-### [CardioSense AI](https://github.com/Ayushdevo)
+### [CardioSense AI](https://github.com/Ayushdevo/cardiosense-ai)
 
 **ECG Arrhythmia Classification Using Deep Learning**
 
@@ -75,7 +75,7 @@ A CNN-based ECG classification project using the MIT-BIH Arrhythmia Database.
 
 `Python` `TensorFlow` `Keras` `CNN` `Signal Processing`
 
-### [Customer Segmentation](https://github.com/Ayushdevo)
+### [Customer Segmentation](https://github.com/Ayushdevo/customer_seg)
 
 **Customer Analytics & Intelligent Segmentation**
 
