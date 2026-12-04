@@ -1,0 +1,50 @@
+{
+  "baseline": {
+    "dev": {
+      "originals": 359,
+      "correct": {
+        "clean": 344,
+        "left": 159,
+        "right": 144,
+        "up": 158,
+        "down": 147
+      },
+      "shift_accuracy": 0.4233983286908078
+    },
+    "test": {
+      "originals": 360,
+      "correct": {
+        "clean": 344,
+        "left": 147,
+        "right": 137,
+        "up": 158,
+        "down": 156
+      },
+      "shift_accuracy": 0.4152777777777778
+    }
+  },
+  "augmented": {
+    "dev": {
+      "originals": 359,
+      "correct": {
+        "clean": 319,
+        "left": 285,
+        "right": 289,
+        "up": 262,
+        "down": 257
+      },
+      "shift_accuracy": 0.7611420612813371
+    },
+    "test": {
+      "originals": 360,
+      "correct": {
+        "clean": 311,
+        "left": 298,
+        "right": 283,
+        "up": 247,
+        "down": 256
+      },
+      "shift_accuracy": 0.7527777777777778
+    }
+  }
+}
