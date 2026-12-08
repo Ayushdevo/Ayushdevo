@@ -7,6 +7,7 @@ From the extracted project folder, using Python 3.11–3.13:
 python -m pip install -r requirements.txt
 python digitshift.py baseline
 python digitshift.py evaluate
+python digitshift.py robustness
 python digitshift.py predict --image example.json
 python -m unittest -v
 ```
@@ -28,3 +29,5 @@ The revised training set includes the original and four shifted views per traini
 Augmentation gains 486 correct predictions across 1,440 shifted views and loses 33 across 360 centered images. Under a deployment mix with equal frequencies for all four shift directions, the measured tradeoff favors augmentation when more than about 21.4% of inputs are shifted. Real input frequencies would need to be measured.
 
 The included example is the first held-out image, labeled 9. The augmented classifier predicts 7. This is a reproducible failure case. See results.json for all raw counts.
+
+Use `robustness` to count original digits that remain correct across all four translations, and those classified correctly when centered but lost on at least one shift. Unlike pooled shifted accuracy, each original contributes only once to these counts.

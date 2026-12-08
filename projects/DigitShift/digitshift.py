@@ -37,6 +37,24 @@ def evaluate(model, images, labels):
     return {"originals": len(labels), "correct": counts,
             "shift_accuracy": sum(counts[k] for k in OFFSETS)/(4*len(labels))}
 
+def paired_robustness(model, images, labels):
+    """Count robustness per original, keeping its correlated views together."""
+    flattened = images.reshape(-1, 64)
+    clean = model.predict(flattened) == labels
+    shifted = np.stack([
+        model.predict(shift(images, *offset).reshape(-1, 64)) == labels
+        for offset in OFFSETS.values()
+    ])
+    all_shifts = shifted.all(axis=0)
+    return {
+        "originals": len(labels),
+        "clean_correct": int(clean.sum()),
+        "all_shifts_correct": int(all_shifts.sum()),
+        "clean_and_all_shifts_correct": int((clean & all_shifts).sum()),
+        "clean_correct_lost_on_a_shift": int((clean & ~all_shifts).sum()),
+    }
+
+
 def load_image(path):
     """Read an 8x8 array of JSON numbers in the model's raw intensity range."""
     rows = json.loads(path.read_text(encoding="utf-8"))
@@ -52,7 +70,7 @@ def load_image(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["baseline", "evaluate", "predict"])
+    parser.add_argument("command", choices=["baseline", "evaluate", "predict", "robustness"])
     parser.add_argument("--image", type=Path, help="JSON matrix of 8x8 intensities (0 to 16)")
     args = parser.parse_args()
     if args.command == "predict":
@@ -71,7 +89,8 @@ def main():
     for name in (["baseline"] if args.command == "baseline" else ["baseline","augmented"]):
         model = fit(images[train], labels[train], augment=name=="augmented")
         subsets = {"dev": dev} if args.command == "baseline" else {"dev": dev, "test": test}
-        report[name] = {key: evaluate(model, images[idx], labels[idx]) for key,idx in subsets.items()}
+        metric = paired_robustness if args.command == "robustness" else evaluate
+        report[name] = {key: metric(model, images[idx], labels[idx]) for key, idx in subsets.items()}
     print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":
