@@ -37,24 +37,36 @@ def evaluate(model, images, labels):
     return {"originals": len(labels), "correct": counts,
             "shift_accuracy": sum(counts[k] for k in OFFSETS)/(4*len(labels))}
 
+def load_image(path):
+    """Read an 8x8 array of JSON numbers in the model's raw intensity range."""
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    if (
+        not isinstance(rows, list) or len(rows) != 8
+        or any(not isinstance(row, list) or len(row) != 8 for row in rows)
+        or any(type(value) not in (int, float) or not 0 <= value <= 16
+               for row in rows for value in row)
+    ):
+        raise ValueError("expected an 8x8 JSON array of numbers from 0 to 16")
+    return np.asarray(rows, dtype=float)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["baseline", "evaluate", "predict"])
     parser.add_argument("--image", type=Path, help="JSON matrix of 8x8 intensities (0 to 16)")
     args = parser.parse_args()
-    images, labels, train, dev, test = split()
     if args.command == "predict":
         if args.image is None:
             parser.error("predict requires --image")
         try:
-            sample = np.asarray(json.loads(args.image.read_text()), dtype=float)
-            if sample.shape != (8,8) or not np.isfinite(sample).all() or (sample < 0).any() or (sample > 16).any():
-                raise ValueError("expected finite 8x8 intensities from 0 to 16")
-        except (OSError, ValueError, TypeError) as exc:
+            sample = load_image(args.image)
+        except (OSError, ValueError) as exc:
             parser.error(str(exc))
+        images, labels, train, _, _ = split()
         model = fit(images[train], labels[train], augment=True)
         print(int(model.predict(sample.reshape(1,64)/16)[0]))
         return
+    images, labels, train, dev, test = split()
     report = {}
     for name in (["baseline"] if args.command == "baseline" else ["baseline","augmented"]):
         model = fit(images[train], labels[train], augment=name=="augmented")
