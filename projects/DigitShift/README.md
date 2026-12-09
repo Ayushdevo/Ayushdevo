@@ -9,6 +9,7 @@ python digitshift.py baseline
 python digitshift.py evaluate
 python digitshift.py robustness
 python digitshift.py by-digit
+python digitshift.py compare
 python digitshift.py predict --image example.json
 python -m unittest -v
 ```
@@ -34,3 +35,5 @@ The included example is the first held-out image, labeled 9. The augmented class
 Use `robustness` to count original digits that remain correct across all four translations, and those classified correctly when centered but lost on at least one shift. Unlike pooled shifted accuracy, each original contributes only once to these counts.
 
 Use `by-digit` to break those counts out by true class so you can see whether augmentation effects are concentrated in particular digits. Each class includes its own denominator.
+
+Use `compare` to count which originals changed from wrong to right or right to wrong after augmentation, separately for centered inputs and the all-four-shifts check.

@@ -34,3 +34,18 @@ class RobustnessTests(unittest.TestCase):
         self.assertEqual(report["0"]["all_shifts_correct"], 1)
         self.assertEqual(report["1"]["all_shifts_correct"], 1)
         self.assertEqual(report["1"]["originals"], 2)
+
+
+    def test_compare_sees_gains_and_regressions_even_with_same_totals(self):
+        from digitshift import compare_robustness
+
+        class Model:
+            def __init__(self, predictions):
+                self.predictions = predictions
+
+            def predict(self, batch):
+                return np.array(self.predictions)
+
+        report = compare_robustness(Model([0, 9]), Model([9, 1]), np.zeros((2, 8, 8)), np.array([0, 1]))
+        self.assertEqual(report["all_shifts"], {"gained": 1, "lost": 1, "unchanged_correct": 0})
+        self.assertEqual(report["centered"], report["all_shifts"])

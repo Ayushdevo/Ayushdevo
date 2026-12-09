@@ -72,6 +72,26 @@ def by_digit(model, images, labels):
             for digit in np.unique(labels)}
 
 
+def compare_robustness(baseline, augmented, images, labels):
+    """Measure gains and regressions on exactly the same original samples."""
+    base_clean, base_shift = correctness_by_view(baseline, images, labels)
+    aug_clean, aug_shift = correctness_by_view(augmented, images, labels)
+    base_all, aug_all = base_shift.all(axis=0), aug_shift.all(axis=0)
+    return {
+        "originals": len(labels),
+        "all_shifts": {
+            "gained": int((~base_all & aug_all).sum()),
+            "lost": int((base_all & ~aug_all).sum()),
+            "unchanged_correct": int((base_all & aug_all).sum()),
+        },
+        "centered": {
+            "gained": int((~base_clean & aug_clean).sum()),
+            "lost": int((base_clean & ~aug_clean).sum()),
+            "unchanged_correct": int((base_clean & aug_clean).sum()),
+        },
+    }
+
+
 def load_image(path):
     """Read an 8x8 array of JSON numbers in the model's raw intensity range."""
     rows = json.loads(path.read_text(encoding="utf-8"))
@@ -87,7 +107,7 @@ def load_image(path):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["baseline", "evaluate", "predict", "robustness", "by-digit"])
+    parser.add_argument("command", choices=["baseline", "evaluate", "predict", "robustness", "by-digit", "compare"])
     parser.add_argument("--image", type=Path, help="JSON matrix of 8x8 intensities (0 to 16)")
     args = parser.parse_args()
     if args.command == "predict":
@@ -102,6 +122,12 @@ def main():
         print(int(model.predict(sample.reshape(1,64)/16)[0]))
         return
     images, labels, train, dev, test = split()
+    if args.command == "compare":
+        baseline = fit(images[train], labels[train])
+        augmented = fit(images[train], labels[train], augment=True)
+        print(json.dumps({key: compare_robustness(baseline, augmented, images[idx], labels[idx])
+                          for key, idx in {"dev": dev, "test": test}.items()}, indent=2))
+        return
     report = {}
     for name in (["baseline"] if args.command == "baseline" else ["baseline","augmented"]):
         model = fit(images[train], labels[train], augment=name=="augmented")
