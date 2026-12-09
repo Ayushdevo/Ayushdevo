@@ -32,3 +32,18 @@ class InputTests(unittest.TestCase):
                     path.write_text(json.dumps(image), encoding="utf-8")
                     with self.assertRaises(ValueError):
                         load_image(path)
+
+
+class CommandArguments(unittest.TestCase):
+    def test_evaluation_does_not_silently_ignore_image(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        from unittest.mock import patch
+        from digitshift import main
+
+        message = StringIO()
+        with patch("sys.argv", ["digitshift.py", "evaluate", "--image", "example.json"]), redirect_stderr(message):
+            with self.assertRaises(SystemExit) as exc:
+                main()
+        self.assertEqual(exc.exception.code, 2)
+        self.assertIn("only supported by predict", message.getvalue())

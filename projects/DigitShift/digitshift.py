@@ -110,6 +110,8 @@ def main():
     parser.add_argument("command", choices=["baseline", "evaluate", "predict", "robustness", "by-digit", "compare"])
     parser.add_argument("--image", type=Path, help="JSON matrix of 8x8 intensities (0 to 16)")
     args = parser.parse_args()
+    if args.image is not None and args.command != "predict":
+        parser.error("--image is only supported by predict")
     if args.command == "predict":
         if args.image is None:
             parser.error("predict requires --image")
