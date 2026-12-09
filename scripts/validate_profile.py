@@ -19,16 +19,26 @@ def validate() -> None:
     projects = load_json(config["sources"]["projects"])
     skills = load_json(config["sources"]["skills"])
 
-    names = [item["name"] for item in projects["projects"]]
+    entries = projects.get("projects")
+    if not isinstance(entries, list) or any(not isinstance(item, dict) for item in entries):
+        raise ValueError("projects must be a list of objects")
+    names = []
+    for item in entries:
+        name, focus = item.get("name"), item.get("focus")
+        if not all(isinstance(value, str) and value.strip() for value in (name, focus)):
+            raise ValueError("each project must have a nonblank name and focus")
+        names.append(name.strip().casefold())
     if not names:
         raise ValueError("project registry is empty")
     if len(names) != len(set(names)):
         raise ValueError("duplicate project names detected")
 
     for group, values in skills.items():
-        if not values:
+        if not isinstance(values, list) or not values:
             raise ValueError(f"skill group is empty: {group}")
-        if len(values) != len(set(values)):
+        if any(not isinstance(value, str) or not value.strip() for value in values):
+            raise ValueError(f"skill group must contain nonblank strings: {group}")
+        if len(values) != len({value.strip().casefold() for value in values}):
             raise ValueError(f"duplicate skill detected in: {group}")
 
     print(f"validated {len(names)} projects and {len(skills)} skill groups")
