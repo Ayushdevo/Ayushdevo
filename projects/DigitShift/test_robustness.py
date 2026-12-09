@@ -21,3 +21,16 @@ class RobustnessTests(unittest.TestCase):
             "clean_and_all_shifts_correct": 1,
             "clean_correct_lost_on_a_shift": 1,
         })
+
+
+    def test_breakdown_groups_by_true_digit_not_predicted_digit(self):
+        from digitshift import by_digit
+
+        class Model:
+            def predict(self, batch):
+                return np.array([0, 0, 1])
+
+        report = by_digit(Model(), np.zeros((3, 8, 8)), np.array([0, 1, 1]))
+        self.assertEqual(report["0"]["all_shifts_correct"], 1)
+        self.assertEqual(report["1"]["all_shifts_correct"], 1)
+        self.assertEqual(report["1"]["originals"], 2)
