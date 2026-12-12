@@ -94,7 +94,14 @@ def compare_robustness(baseline, augmented, images, labels):
 
 def load_image(path):
     """Read an 8x8 array of JSON numbers in the model's raw intensity range."""
-    rows = json.loads(path.read_text(encoding="utf-8"))
+    with path.open("rb") as stream:
+        data = stream.read(65537)
+    if len(data) > 65536:
+        raise ValueError("image JSON must be at most 64 KiB")
+    try:
+        rows = json.loads(data.decode("utf-8-sig"))
+    except (ValueError, RecursionError) as exc:
+        raise ValueError("expected a UTF-8 JSON image") from exc
     if (
         not isinstance(rows, list) or len(rows) != 8
         or any(not isinstance(row, list) or len(row) != 8 for row in rows)

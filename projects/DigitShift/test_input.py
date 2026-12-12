@@ -47,3 +47,20 @@ class CommandArguments(unittest.TestCase):
                 main()
         self.assertEqual(exc.exception.code, 2)
         self.assertIn("only supported by predict", message.getvalue())
+
+
+class ImageFileBoundaries(unittest.TestCase):
+    def test_oversized_or_deeply_nested_files_fail_with_a_clear_message(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "image.json"
+            for value, message in ((" " * 65537, "64 KiB"), ("[" * 2500, "UTF-8 JSON image")):
+                with self.subTest(message=message):
+                    path.write_text(value, encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, message):
+                        load_image(path)
+
+    def test_utf8_bom_is_accepted(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "image.json"
+            path.write_text(json.dumps([[1] * 8] * 8), encoding="utf-8-sig")
+            np.testing.assert_array_equal(load_image(path), np.ones((8, 8)))
