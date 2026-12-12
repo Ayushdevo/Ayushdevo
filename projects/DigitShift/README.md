@@ -9,6 +9,7 @@ python digitshift.py baseline
 python digitshift.py evaluate
 python digitshift.py robustness
 python digitshift.py by-digit
+python digitshift.py confusion
 python digitshift.py compare
 python digitshift.py predict --image example.json
 python digitshift.py predict --image example.json --views
@@ -38,3 +39,5 @@ Use `robustness` to count original digits that remain correct across all four tr
 Use `by-digit` to break those counts out by true class so you can see whether augmentation effects are concentrated in particular digits. Each class includes its own denominator.
 
 Use `compare` to count which originals changed from wrong to right or right to wrong after augmentation, separately for centered inputs and the all-four-shifts check.
+
+`confusion` prints true-digit rows and predicted-digit columns for the centered image and each translation, using a stable 0–9 axis for both models and splits.

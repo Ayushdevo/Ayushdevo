@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 from sklearn.datasets import load_digits
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix
 from sklearn.model_selection import train_test_split
 
 OFFSETS = {"left": (0, -1), "right": (0, 1), "up": (-1, 0), "down": (1, 0)}
@@ -36,6 +37,19 @@ def evaluate(model, images, labels):
               for name, view in views.items()}
     return {"originals": len(labels), "correct": counts,
             "shift_accuracy": sum(counts[k] for k in OFFSETS)/(4*len(labels))}
+
+def confusion_by_view(model, images, labels):
+    """Return one true-by-predicted confusion matrix per view."""
+    digits = list(range(10))
+    views = {"clean": images, **{name: shift(images, *offset) for name, offset in OFFSETS.items()}}
+    return {
+        "labels": digits, "originals": len(labels),
+        "matrices": {
+            name: confusion_matrix(labels, model.predict(image.reshape(-1, 64)), labels=digits).tolist()
+            for name, image in views.items()
+        },
+    }
+
 
 def correctness_by_view(model, images, labels):
     """Return paired booleans for each original across clean and shifted views."""
@@ -122,7 +136,7 @@ def predict_views(model, image):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["baseline", "evaluate", "predict", "robustness", "by-digit", "compare"])
+    parser.add_argument("command", choices=["baseline", "evaluate", "predict", "robustness", "by-digit", "compare", "confusion"])
     parser.add_argument("--image", type=Path, help="JSON matrix of 8x8 intensities (0 to 16)")
     parser.add_argument("--views", action="store_true", help="Show predictions across five views with predict")
     args = parser.parse_args()
@@ -155,7 +169,7 @@ def main():
     for name in (["baseline"] if args.command == "baseline" else ["baseline","augmented"]):
         model = fit(images[train], labels[train], augment=name=="augmented")
         subsets = {"dev": dev} if args.command == "baseline" else {"dev": dev, "test": test}
-        metric = {"robustness": paired_robustness, "by-digit": by_digit}.get(args.command, evaluate)
+        metric = {"robustness": paired_robustness, "by-digit": by_digit, "confusion": confusion_by_view}.get(args.command, evaluate)
         report[name] = {key: metric(model, images[idx], labels[idx]) for key, idx in subsets.items()}
     print(json.dumps(report, indent=2))
 

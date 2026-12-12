@@ -49,3 +49,18 @@ class RobustnessTests(unittest.TestCase):
         report = compare_robustness(Model([0, 9]), Model([9, 1]), np.zeros((2, 8, 8)), np.array([0, 1]))
         self.assertEqual(report["all_shifts"], {"gained": 1, "lost": 1, "unchanged_correct": 0})
         self.assertEqual(report["centered"], report["all_shifts"])
+
+    def test_confusion_matrices_keep_absent_labels_and_true_by_predicted_orientation(self):
+        from digitshift import confusion_by_view
+
+        class Model:
+            def predict(self, images):
+                return [9, 1]
+
+        report = confusion_by_view(Model(), np.zeros((2, 8, 8)), [0, 1])
+        self.assertEqual(report["labels"], list(range(10)))
+        for matrix in report["matrices"].values():
+            self.assertEqual(np.asarray(matrix).shape, (10, 10))
+            self.assertEqual(matrix[0][9], 1)
+            self.assertEqual(matrix[1][1], 1)
+            self.assertEqual(np.sum(matrix), 2)
