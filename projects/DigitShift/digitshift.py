@@ -112,11 +112,22 @@ def load_image(path):
     return np.asarray(rows, dtype=float)
 
 
+def predict_views(model, image):
+    """Report predictions for the supplied digit and its four translations."""
+    images = np.asarray(image, dtype=float).reshape(1, 8, 8) / 16
+    views = {"clean": images, **{key: shift(images, *offset) for key, offset in OFFSETS.items()}}
+    predictions = model.predict(np.concatenate(list(views.values())).reshape(len(views), 64))
+    return {key: int(value) for key, value in zip(views, predictions, strict=True)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["baseline", "evaluate", "predict", "robustness", "by-digit", "compare"])
     parser.add_argument("--image", type=Path, help="JSON matrix of 8x8 intensities (0 to 16)")
+    parser.add_argument("--views", action="store_true", help="Show predictions across five views with predict")
     args = parser.parse_args()
+    if args.views and args.command != "predict":
+        parser.error("--views is only supported by predict")
     if args.image is not None and args.command != "predict":
         parser.error("--image is only supported by predict")
     if args.command == "predict":
@@ -128,7 +139,10 @@ def main():
             parser.error(str(exc))
         images, labels, train, _, _ = split()
         model = fit(images[train], labels[train], augment=True)
-        print(int(model.predict(sample.reshape(1,64)/16)[0]))
+        if args.views:
+            print(json.dumps(predict_views(model, sample), indent=2))
+        else:
+            print(int(model.predict(sample.reshape(1, 64) / 16)[0]))
         return
     images, labels, train, dev, test = split()
     if args.command == "compare":

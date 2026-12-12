@@ -64,3 +64,17 @@ class ImageFileBoundaries(unittest.TestCase):
             path = Path(folder) / "image.json"
             path.write_text(json.dumps([[1] * 8] * 8), encoding="utf-8-sig")
             np.testing.assert_array_equal(load_image(path), np.ones((8, 8)))
+
+    def test_shifted_prediction_respects_view_order_and_normalization(self):
+        from digitshift import predict_views
+
+        class PositionModel:
+            def predict(self, rows):
+                np.testing.assert_equal(rows.max(axis=1), np.ones(5))
+                return rows.argmax(axis=1)
+
+        sample = np.zeros((8, 8))
+        sample[3, 3] = 16
+        self.assertEqual(predict_views(PositionModel(), sample), {
+            "clean": 27, "left": 26, "right": 28, "up": 19, "down": 35,
+        })

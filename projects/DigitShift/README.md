@@ -11,6 +11,7 @@ python digitshift.py robustness
 python digitshift.py by-digit
 python digitshift.py compare
 python digitshift.py predict --image example.json
+python digitshift.py predict --image example.json --views
 python -m unittest -v
 ```
 The first command after installation measures baseline validation performance. Evaluation prints validation and held-out results for both models. Prediction trains the augmented model and accepts an 8×8 JSON matrix with black background (0) and foreground intensities up to 16.
