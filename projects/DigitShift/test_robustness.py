@@ -64,3 +64,39 @@ class RobustnessTests(unittest.TestCase):
             self.assertEqual(matrix[0][9], 1)
             self.assertEqual(matrix[1][1], 1)
             self.assertEqual(np.sum(matrix), 2)
+
+
+    def test_paired_intervals_preserve_correlation_and_class_sizes(self):
+        from digitshift import compare_intervals
+
+        class Model:
+            def __init__(self, predictions):
+                self.predictions = predictions
+
+            def predict(self, batch):
+                return np.array(self.predictions)
+
+        x = np.zeros((2, 8, 8))
+        y = np.array([0, 1])
+        baseline, augmented = Model([0, 9]), Model([0, 1])
+        report = compare_intervals(baseline, augmented, x, y)
+        self.assertEqual(report["originals"], 2)
+        self.assertEqual(report["resamples"], 2000)
+        self.assertEqual(report, compare_intervals(baseline, augmented, x, y))
+        for metric in report["accuracy_change"].values():
+            self.assertEqual(metric, {"estimate": 0.5, "lower_95": 0.5, "upper_95": 0.5})
+
+    def test_paired_intervals_distinguish_one_shift_from_all_shifts(self):
+        from digitshift import compare_intervals
+
+        class Model:
+            def __init__(self, predictions):
+                self.predictions = iter(predictions)
+
+            def predict(self, batch):
+                return np.array([next(self.predictions)])
+
+        report = compare_intervals(Model([0, 9, 0, 0, 0]), Model([0, 0, 0, 0, 0]),
+                                   np.zeros((1, 8, 8)), np.array([0]))
+        estimates = {metric: values["estimate"] for metric, values in report["accuracy_change"].items()}
+        self.assertEqual(estimates, {"centered": 0, "mean_shifted": 0.25, "all_shifts": 1})

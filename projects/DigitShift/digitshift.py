@@ -106,6 +106,37 @@ def compare_robustness(baseline, augmented, images, labels):
     }
 
 
+def compare_intervals(baseline, augmented, images, labels):
+    """Estimate paired accuracy changes, resampling originals within each digit."""
+    base_clean, base_shift = correctness_by_view(baseline, images, labels)
+    aug_clean, aug_shift = correctness_by_view(augmented, images, labels)
+    names = ("centered", "mean_shifted", "all_shifts")
+    deltas = np.column_stack((
+        aug_clean.astype(float) - base_clean,
+        aug_shift.mean(axis=0) - base_shift.mean(axis=0),
+        aug_shift.all(axis=0).astype(float) - base_shift.all(axis=0),
+    ))
+
+    seed, resamples = 42, 2000
+    rng = np.random.default_rng(seed)
+    estimates = np.zeros((resamples, len(names)))
+    for digit in np.unique(labels):
+        group = deltas[labels == digit]
+        draws = rng.integers(len(group), size=(resamples, len(group)))
+        estimates += group[draws].sum(axis=1)
+    estimates /= len(labels)
+    bounds = np.percentile(estimates, [2.5, 97.5], axis=0)
+    changes = {
+        name: {
+            "estimate": float(deltas[:, column].mean()),
+            "lower_95": float(bounds[0, column]),
+            "upper_95": float(bounds[1, column]),
+        }
+        for column, name in enumerate(names)
+    }
+    return {"originals": len(labels), "resamples": resamples, "seed": seed, "accuracy_change": changes}
+
+
 def load_image(path):
     """Read an 8x8 array of JSON numbers in the model's raw intensity range."""
     with path.open("rb") as stream:
@@ -136,7 +167,7 @@ def predict_views(model, image):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=["baseline", "evaluate", "predict", "robustness", "by-digit", "compare", "confusion"])
+    parser.add_argument("command", choices=["baseline", "evaluate", "predict", "robustness", "by-digit", "compare", "confusion", "paired-intervals"])
     parser.add_argument("--image", type=Path, help="JSON matrix of 8x8 intensities (0 to 16)")
     parser.add_argument("--views", action="store_true", help="Show predictions across five views with predict")
     args = parser.parse_args()
@@ -159,10 +190,11 @@ def main():
             print(int(model.predict(sample.reshape(1, 64) / 16)[0]))
         return
     images, labels, train, dev, test = split()
-    if args.command == "compare":
+    if args.command in ("compare", "paired-intervals"):
         baseline = fit(images[train], labels[train])
         augmented = fit(images[train], labels[train], augment=True)
-        print(json.dumps({key: compare_robustness(baseline, augmented, images[idx], labels[idx])
+        compare = compare_intervals if args.command == "paired-intervals" else compare_robustness
+        print(json.dumps({key: compare(baseline, augmented, images[idx], labels[idx])
                           for key, idx in {"dev": dev, "test": test}.items()}, indent=2))
         return
     report = {}

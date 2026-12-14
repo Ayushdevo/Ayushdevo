@@ -11,6 +11,7 @@ python digitshift.py robustness
 python digitshift.py by-digit
 python digitshift.py confusion
 python digitshift.py compare
+python digitshift.py paired-intervals
 python digitshift.py predict --image example.json
 python digitshift.py predict --image example.json --views
 python -m unittest -v
@@ -41,3 +42,12 @@ Use `by-digit` to break those counts out by true class so you can see whether au
 Use `compare` to count which originals changed from wrong to right or right to wrong after augmentation, separately for centered inputs and the all-four-shifts check.
 
 `confusion` prints true-digit rows and predicted-digit columns for the centered image and each translation, using a stable 0–9 axis for both models and splits.
+
+`paired-intervals` reports augmented-minus-baseline changes for centered accuracy,
+mean accuracy over the four translations, and the proportion of originals that
+pass all four translations. These are differences in proportions: e.g. 0.10 is
+10 percentage points. The 95% percentile intervals use 2,000 paired resamples of
+original images within each true digit (seed 42). A resample keeps both models'
+predictions and all views of an image together. Intervals describe sampling
+uncertainty for these fixed fitted models, not training-seed variation or
+performance on other datasets.
