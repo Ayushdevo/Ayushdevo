@@ -1,252 +1,86 @@
-
 <div align="center">
 
-# Ayush Tiwari
-
-### AI/ML Engineer · Agentic AI Developer · Open-Source Contributor
-**Indian Institute of Technology Guwahati**
-
-Building reliable machine learning systems, intelligent agents, and data-driven applications.
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-Website-0A66C2?style=flat-square&logo=googlechrome&logoColor=white)](https://www.ayushtiwari.tech)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/ayus-tiwari)
-[![Kaggle](https://img.shields.io/badge/Kaggle-Profile-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/ayushtiwariiitg)
-[![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:ayushtiwaridsai@gmail.com)
-
-![Profile Views](https://komarev.com/ghpvc/?username=Ayushdevo&style=flat-square&color=0e75b6)
-
-</div>
-
----
-
-## About Me
-
-I'm a Data Science and AI undergraduate at **IIT Guwahati**, with hands-on experience in machine learning, deep learning, LLM applications, and AI product evaluation.
-
-My work focuses on building systems beyond notebooks — from data preprocessing and model training to evaluation, API integration, monitoring, and deployment.
-
-- **AI Engineering:** LLM applications, RAG, agent workflows, and evaluation
-- **Machine Learning:** Predictive modeling, deep learning, and computer vision
-- **MLOps:** Model monitoring, drift detection, retraining, and reproducibility
-- **Software Engineering:** Python backends, APIs, testing, and automation
-- **Open Source:** Exploring and contributing to AI/ML tooling and developer infrastructure
-
-Currently interested in **Agentic AI, ML reliability, model evaluation, and scalable inference systems**.
-
----
-
-## Selected Projects
-
-### [SentinelML](https://github.com/Ayushdevo/SentinelML)
-
-**ML Monitoring & Retraining Recommendation Pipeline**
-
-A machine learning monitoring system designed to identify model degradation, detect data drift, and support retraining decisions.
-
-**Technical highlights**
-- Data drift and anomaly detection
-- Model health monitoring and performance evaluation
-- Retraining recommendations based on monitoring signals
-- Classification metrics and uncertainty analysis
-
-| Metric | Result |
-|---|---|
-| Accuracy | 98.00% |
-| Precision | 98.77% |
-| Recall | 94.12% |
-| F1 Score | 96.39% |
-| ROC-AUC | 0.9910 |
-
-`Python` `Scikit-learn` `Pandas` `MLOps` `Model Monitoring`
-
-### [CardioSense AI](https://github.com/Ayushdevo/cardiosense-ai)
-
-**ECG Arrhythmia Classification Using Deep Learning**
-
-A CNN-based ECG classification project using the MIT-BIH Arrhythmia Database.
-
-**Technical highlights**
-- ECG signal preprocessing
-- Convolutional neural network architecture
-- Supervised classification of heartbeat patterns
-- Model training and performance evaluation
-
-**Reported accuracy:** ~96.6%
-
-`Python` `TensorFlow` `Keras` `CNN` `Signal Processing`
-
-### [Customer Segmentation](https://github.com/Ayushdevo/customer_seg)
-
-**Customer Analytics & Intelligent Segmentation**
-
-An end-to-end customer segmentation application combining unsupervised learning with interactive data exploration.
-
-**Technical highlights**
-- RFM-based customer feature engineering
-- K-Means clustering
-- Interactive Streamlit application
-- AI-assisted customer insights
-- Dockerized application workflow
-
-**Reported cluster purity:** 94.2%
-
-`Python` `Scikit-learn` `Pandas` `Streamlit` `Docker`
-
-### [AyushGPT](https://github.com/Ayushdevo)
-
-**Retrieval-Augmented Generation Assistant**
-
-An LLM-powered assistant exploring retrieval-augmented generation and contextual question answering.
-
-**Technical highlights**
-- Document ingestion and retrieval
-- Embedding-based semantic search
-- LLM integration using LangChain
-- Context-aware response generation
-
-`Python` `LangChain` `LLMs` `RAG` `Vector Search`
-
-### Aura — In Development
-
-**Personal AI Digital Twin**
-
-An experimental AI assistant focused on persistent context, tool-assisted reasoning, and personalized interactions.
-
-**Exploration areas**
-- Agent orchestration
-- Context and memory management
-- Tool calling and retrieval
-- Evaluation and reliability
-
-`Python` `FastAPI` `LLMs` `Agentic AI`
-
-> Explore more work in my [GitHub repositories](https://github.com/Ayushdevo?tab=repositories).
-
----
-
-## Engineering Stack
-
-| Area | Technologies |
-|---|---|
-| Languages | Python, C++, Java, SQL |
-| Machine Learning | PyTorch, TensorFlow, Keras, Scikit-learn |
-| LLM Engineering | LangChain, LangGraph, Hugging Face, RAG |
-| Data Engineering | Pandas, NumPy, DuckDB, SQL |
-| Backend | FastAPI, Flask |
-| Applications | Streamlit, React, Next.js |
-| Infrastructure | Docker, Git, GitHub, Linux |
-| Computer Vision | OpenCV, CNNs |
-| Deployment | Vercel, Render |
-
----
-
-## Experience
-
-**Machine Learning Engineering Intern — 10x.ai**
-
-- Worked through applied AI/ML engineering assignments and capstones.
-- Completed 26 assignments and three accepted capstone projects.
-- Gained practical experience in machine learning workflows and evaluation.
-
-**AI Product Quality Intern — MeetIQ / Ajencel**
-
-- Evaluated AI-generated content against reference information.
-- Investigated semantic inconsistencies and output reliability.
-- Documented evidence-backed findings for quality improvement.
-- Worked with structured evaluation and validation workflows.
-
-**AI Intern — Codec Technologies**
-
-- Developed responsive interfaces using React and modern frontend tooling.
-- Worked on application performance and user experience optimization.
-- Integrated interactive components into web applications.
-
----
-
-## Open-Source Engineering
-
-I contribute to and study open-source projects across the AI/ML ecosystem, focusing on correctness, testing, reliability, and developer experience.
-
-Areas of interest include:
-
-- Regression testing and edge-case coverage
-- Numerical stability in ML libraries
-- Model execution and training workflows
-- Agent framework reliability
-- Documentation and developer tooling
-
-**Projects I follow and work with:**
-
-- [Hugging Face](https://github.com/huggingface)
-- [Google DeepMind Optax](https://github.com/google-deepmind/optax)
-- [LangGraph](https://github.com/langchain-ai/langgraph)
-- [Evidently](https://github.com/evidentlyai/evidently)
-- [OpenClaw](https://github.com/openclaw/openclaw)
-
-[Explore my public contributions](https://github.com/Ayushdevo?tab=overview)
-
----
-
-## GitHub Activity
-
-<div align="center">
-
-<img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Ayushdevo&theme=tokyonight" width="100%" alt="GitHub contribution summary"/>
-
-<img src="https://streak-stats.demolab.com?user=Ayushdevo&theme=tokyonight&hide_border=true" alt="GitHub contribution streak"/>
-
-</div>
-
-### 3D Contribution Graph
-
-<div align="center">
-
-<img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D GitHub contribution graph"/>
-
-</div>
-
-### Contribution Timeline
-
-<div align="center">
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Ayushdevo&theme=tokyo-night&hide_border=true" width="100%" alt="GitHub activity timeline"/>
-
-</div>
-
----
-
-## Currently Exploring
-
-```yaml
-research_interests:
-  - Agentic AI and tool-using systems
-  - LLM evaluation and reliability
-  - Retrieval-augmented generation
-  - Machine learning observability
-  - Production inference and optimization
-
-engineering_priorities:
-  - Reproducible experiments
-  - Automated testing
-  - Robust model evaluation
-  - Maintainable software architecture
-  - Meaningful open-source contributions
-```
-
----
-
-## Connect
-
-I'm interested in collaborating on open-source ML tooling, applied AI research, intelligent agents, and reliable AI applications.
-
-- **Website:** [ayushtiwari.tech](https://www.ayushtiwari.tech)
-- **GitHub:** [github.com/Ayushdevo](https://github.com/Ayushdevo)
-- **LinkedIn:** [linkedin.com/in/ayus-tiwari](https://linkedin.com/in/ayus-tiwari)
-- **Kaggle:** [ayushtiwariiitg](https://www.kaggle.com/ayushtiwariiitg)
-- **Email:** [ayushtiwaridsai@gmail.com](mailto:ayushtiwaridsai@gmail.com)
-
-<div align="center">
-
-**Build thoughtfully. Test rigorously. Improve continuously.**
-
-</div>
+    <!-- Animated Waving Gradient Header -->
+    <img
+    src="https://capsule-render.vercel.app/api?type=waving&color=0:0f172a,50:1e3a8a,100:0ea5e9&height=175&section=hea
+    der&text=Ayush%20Tiwari&fontSize=56&fontColor=ffffff&fontAlignY=36&animation=fadeIn&desc=AI%2FML%20Engineer%20%C2
+    %B7%20Agentic%20AI%20%C2%B7%20Open%20Source&descAlignY=58&descSize=17" width="100%" alt="Ayush Tiwari header"/>
+
+    <!-- Typing Animation -->
+    <a href="https://www.ayushtiwari.cv">
+      <img
+      src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2800&pause=900&color=38BD
+      F8&center=true&vCenter=true&width=640&lines=Data+Science+%26+AI+%40+IIT+Guwahati;Building+reliable+ML+%26+agent
+      ic+AI+systems;From+modeling+%26+evals+to+monitoring+%26+deployment;Open-source+contributor+in+AI%2FML+tooling"
+      alt="Typing intro"/>
+    </a>
+
+    <br/>
+
+    [![Portfolio](https://img.shields.io/badge/Portfolio-ayushtiwari.cv-0ea5e9?style=for-the-badge&logo=googlechrome&
+    logoColor=white)](https://www.ayushtiwari.cv)
+    [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=whi
+    te)](https://linkedin.com/in/ayus-tiwari)
+    [![Kaggle](https://img.shields.io/badge/Kaggle-Profile-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](h
+    ttps://www.kaggle.com/ayushtiwariiitg)
+    [![Email](https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mail
+    to:ayushtiwaridsai@gmail.com)
+    ![Profile Views](https://komarev.com/ghpvc/?username=Ayushdevo&style=for-the-badge&color=1e3a8a)
+
+    </div>
+
+    ---
+
+    ### Selected Work
+
+    | Project | What it does | Stack | Highlight |
+    |---|---|---|---|
+    | **[SentinelML](https://github.com/Ayushdevo/SentinelML)** | ML monitoring, drift detection & retraining
+    pipeline | Python · Scikit-learn · Pandas | `98.00% acc` · `0.9910 AUC` |
+    | **[CardioSense AI](https://github.com/Ayushdevo/cardiosense-ai)** | CNN ECG arrhythmia classifier (MIT-BIH) |
+    TensorFlow · Keras · CNN | `~96.6% acc` |
+    | **[Customer Segmentation](https://github.com/Ayushdevo/customer_seg)** | RFM + K-Means analytics app |
+    Scikit-learn · Streamlit · Docker | `94.2% purity` |
+    | **[AyushGPT](https://github.com/Ayushdevo)** | RAG assistant with semantic search | LangChain · LLMs · RAG |
+    Context-aware Q&A |
+    | **Aura** *(WIP)* | Personal AI digital twin (memory, tools, evals) | FastAPI · Agentic AI | In development |
+
+    ### Experience
+
+    - **ML Engineering Intern · 10x.ai** — 26 applied AI/ML assignments & 3 accepted capstones.
+    - **AI Product Quality Intern · MeetIQ / Ajencel** — LLM output evaluation, inconsistency audits & validation
+    workflows.
+    - **AI Intern · Codec Technologies** — Responsive React interfaces & performance optimization.
+
+    ### Stack
+
+    <p align="center">
+      <img
+      src="https://skillicons.dev/icons?i=python,cpp,java,pytorch,tensorflow,sklearn,opencv,fastapi,flask,react,nextj
+      s,docker,git,linux,vercel&perline=15" alt="Tech stack icons"/>
+    </p>
+
+    <p align="center">
+      <sub><b>Also:</b> SQL · LangChain · LangGraph · Hugging Face · RAG · Pandas · NumPy · DuckDB · Streamlit ·
+      Render</sub>
+    </p>
+
+    ### Open Source
+
+    Focused on testing, numerical stability & reliability across AI/ML tooling — working with and following [Hugging
+    Face](https://github.com/huggingface), [Optax](https://github.com/google-deepmind/optax),
+    [LangGraph](https://github.com/langchain-ai/langgraph), [Evidently](https://github.com/evidentlyai/evidently),
+    and [OpenClaw](https://github.com/openclaw/openclaw).
+
+    ---
+
+    <div align="center">
+      <img src="./profile-3d-contrib/profile-night-rainbow.svg" width="100%" alt="3D GitHub contribution graph"/>
+      <br/>
+      <sub><b>Build thoughtfully. Test rigorously. Improve continuously.</b></sub>
+    </div>
+
+    <!-- Animated Waving Footer -->
+    <img
+    src="https://capsule-render.vercel.app/api?type=waving&color=0:0ea5e9,50:1e3a8a,100:0f172a&height=95&section=foot
+    er" width="100%" alt="Footer wave"/>
